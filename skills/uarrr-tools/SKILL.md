@@ -38,7 +38,7 @@ Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or out
 
 ## Browser corrections
 
-For visual adjustments, give the artist the matching image and layout paths to drop together into https://tools.uarrr.org/panelsplease/. For raw scans clean once first, then inspect the cleaned image. For watch or prepare, pair the returned cleaned file with layout.json. Never pair a cropped layout with the original scan. The artist can also choose Panel layout → Import layout beside Undo, adjust panels and framing, then Panel layout → Save layout. Use the downloaded JSON as --layout with inspect and then panels on the same image. Leave --ratio unset to preserve the saved size. Keep the exported JSON and original layout separate.
+For visual adjustments, give the artist the matching image and layout paths to drop together into https://tools.uarrr.org/panelsplease/. For raw scans clean once first, then inspect the cleaned image. For watch or prepare, pair the returned cleaned file with layout.json. Never pair a cropped layout with the original scan. The artist can adjust panels and export slides in the browser. Browser edits do not update the JSON. For reusable corrections, edit a copy of the layout JSON and pass it to inspect with --layout, then use the checked layout with panels on the same image. Leave --ratio unset to preserve the saved size.
 
 ## Watch a scanner folder
 
