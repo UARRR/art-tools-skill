@@ -7,17 +7,17 @@ Clean scanned watercolors, split comics into panels, and review the finished pag
 Use [the skills installer](https://github.com/vercel-labs/skills) to choose a compatible agent and installation scope.
 
 ```sh
-npx skills add UARRR/skills --skill uarrr-tools
+npx skills add UARRR/art-tools-skill --skill uarrr-tools
 ```
 
 Open a fresh agent session. Try asking it to clean a scan, check for clipped captions and show a contact sheet. The skill will check for the CLI and offer setup if needed. The agent needs local command and file access.
 
 ## Install the CLI directly
 
-With Node.js 22+ and npm, run the following to install or update. The archive comes from [GitHub Releases](https://github.com/UARRR/skills/releases). npm fetches the image libraries.
+With Node.js 22+ and npm, run the following to install or update. The archive comes from [GitHub Releases](https://github.com/UARRR/art-tools-skill/releases). npm fetches the image libraries.
 
 ```sh
-npm install -g https://github.com/UARRR/skills/releases/latest/download/uarrr-tools.tgz
+npm install -g https://github.com/UARRR/art-tools-skill/releases/latest/download/uarrr-tools.tgz
 uarrr --version
 uarrr --help
 ```

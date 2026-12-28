@@ -3,7 +3,7 @@ name: uarrr-tools
 description: Frame and publish comic batches, review contact sheets, mask margin dates and scanner debris, clean scans and watercolors, inspect comic panel detection, review detection warnings, exchange layouts with the browser editor, watch scan folders, correct crops and reading order, and export carousel slides locally with the UARRR CLI for Watercolor Scan and Panels, Please!
 ---
 
-Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or outdated, explain that Node.js 22+ is required and offer the official install command `npm install -g https://github.com/UARRR/skills/releases/latest/download/uarrr-tools.tgz`. Install only with the user's authorization. Verify the version before processing. Check `uarrr --help` for current options. Use new output paths and keep the original file.
+Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or outdated, explain that Node.js 22+ is required and offer the official install command `npm install -g https://github.com/UARRR/art-tools-skill/releases/latest/download/uarrr-tools.tgz`. Install only with the user's authorization. Verify the version before processing. Check `uarrr --help` for current options. Use new output paths and keep the original file.
 
 ## Paper and color
 
