@@ -3,7 +3,7 @@ name: uarrr-tools
 description: Frame and publish comic batches, review contact sheets, mask margin dates and scanner debris, clean scans and watercolors, inspect comic panel detection, review detection warnings, exchange layouts with the browser editor, watch scan folders, correct crops and reading order, and export carousel slides locally with the UARRR CLI for Watercolor Scan and Panels, Please!
 ---
 
-Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or outdated, explain that Node.js 22+ is required and offer the official install command `npm install -g https://github.com/UARRR/art-tools-skill/releases/latest/download/uarrr-tools.tgz`. Install only with the user's authorization. Verify the version before processing. Check `uarrr --help` for current options. Use new output paths and keep the original file.
+Check `uarrr --version` first. Use UARRR Tools 1.5.0 or later for slide padding. Earlier workflows require 1.4.0 or later. If missing or outdated, explain that Node.js 22+ is required and offer the official install command `npm install -g https://github.com/UARRR/art-tools-skill/releases/latest/download/uarrr-tools.tgz`. Install only with the user's authorization. Verify the version before processing. Check `uarrr --help` for current options. Use new output paths and keep the original file.
 
 ## Paper and color
 
@@ -28,6 +28,10 @@ Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or out
 - For confirmed unwanted marks on bare paper, preview the smallest safe rectangle with `uarrr inspect scan.png --clean --frame comic --whiteout '[[100,40,220,60]]' -o check.jpg --json`. Coordinates are integer [left,top,width,height] in oriented source pixels, before cropping or padding. Replace these sample values with measured bounds. Verify the cleaned region and adjacent ink before repeating the flags on export.
 - Avoid masking artwork, faint washes, signatures or ambiguous notes. Never reuse a page-specific rectangle across a batch or in a shared preset unless every region was checked. Leave uncertain marks visible and flag them.
 
+## Slide padding
+
+For more or less space around every slide, check `uarrr settings --json` under `slideRanges.padding` (minimum, maximum, default). Use a whole percentage of the shorter slide edge from 0 to 24, default 4. For example, run `uarrr inspect comic.png --padding 8 -o proof.jpg --json`, review the proof, then run `uarrr panels comic.png --layout proof.json -o Slides --json`. Keep the layout’s top-level padding unless asked to change it. An explicit flag overrides the layout, which overrides a preset. Leave individual scale and offsets intact. Automatic framing can still leave white space at 0. Use `--margin` for the full page only.
+
 ## Review and export
 
 1. Run `uarrr inspect "comic.png" -o "proof.jpg" --json`. For raw paper add `--clean` and the selected settings. Read each result’s warnings, then open the returned preview. Prioritize the one-based panels listed for edge-ink (possible clipped lettering), shared-ink (repeated marks), small-panel and low-ink. For no-panels, draw outlines manually. Warnings are heuristic. An empty list cannot confirm the artwork is intact. Check every panel, caption and speech bubble against the source, including reading order, ink at shared edges and pale washes.
@@ -38,7 +42,7 @@ Check `uarrr --version` first. Use UARRR Tools 1.4.0 or later. If missing or out
 
 ## Browser corrections
 
-For visual adjustments, give the artist the matching image and layout paths to drop together into https://tools.uarrr.org/panelsplease/. For raw scans clean once first, then inspect the cleaned image. For watch or prepare, pair the returned cleaned file with layout.json. Never pair a cropped layout with the original scan. The artist can adjust panels and export slides in the browser. Browser edits do not update the JSON. For reusable corrections, edit a copy of the layout JSON and pass it to inspect with --layout, then use the checked layout with panels on the same image. Leave --ratio unset to preserve the saved size.
+For visual adjustments, give the artist the matching image and layout paths to drop together into https://tools.uarrr.org/panelsplease/. For raw scans clean once first, then inspect the cleaned image. For watch or prepare, pair the returned cleaned file with layout.json. Never pair a cropped layout with the original scan. The artist can adjust panels and export slides in the browser. Browser edits do not update the JSON. For reusable corrections, edit a copy of the layout JSON and pass it to inspect with --layout, then use the checked layout with panels on the same image. Leave --ratio and --padding unset to preserve the saved framing.
 
 ## Watch a scanner folder
 

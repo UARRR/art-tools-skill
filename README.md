@@ -29,7 +29,7 @@ Use the CLI by itself or install its bundled skill instead of using the skills i
 | Codex | `uarrr skill install` | `uarrr skill update` | `uarrr skill uninstall` |
 | Claude Code | `uarrr skill install --agent claude-code` | `uarrr skill update --agent claude-code` | `uarrr skill uninstall --agent claude-code` |
 
-For a local batch, run `uarrr publish ./Scans -o Finished`. Each comic gets a full page and multi-panel comics get numbered slides. Open `Finished-review/overview.jpg` to check the batch. Nothing is posted online.
+For a local batch, run `uarrr publish ./Scans -o Finished`. Add `--padding 8` for extra space around every slide without changing the full page. Each comic gets a full page and multi-panel comics get numbered slides. Open `Finished-review/overview.jpg` to check the batch. Nothing is posted online.
 
 To remove the CLI, first remove any bundled skill using the table above, then run `npm uninstall -g @uarrr/tools`. To manage a skill installed with another installer, use the same installer.
 
